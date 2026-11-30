@@ -20,13 +20,28 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
-abstract class Item {
+class Item{
   - title : String
   - catalogueNumber : String
+  - loanPeriod: int
+  - type: String
+  - referenceOnly : boolean
+  - onLoan : boolean
   + getTitle() : String
   + getCatalogueNumber() : String
+  + getType() : String
+  + getLoanPeriod() : int
+  + isBorrowable() : boolean
+  + isOnLoan() : boolean
+
 }
 
+
+class Catalogue{
+  - allItems : list<Item>
+  + addItem(item: Item) : void
+  + removeItem(item: Item) : void
+}
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
@@ -36,10 +51,41 @@ abstract class Item {
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+class Person{
+  - name : String
+}
+
+class Member extends Person{
+  - memberNumber : int
+  + getMemberNumber() : int
+  + logIn(memberNUmber: int) : boolean
+  + borrowItem(item : Item) : Loan
+  + placeHold(item : Item) : Hold
+}
+
+class Librarian extends Person{
+  + waiveLateFee(loan : Loan) : void
+  + addToCatalogue(catalogue : Catalogue, item : Item) : void
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold{
+}
+
+class Loan{
+  - lateFee : double
+}
 
 ' TODO: add the arrows between all of your types.
+Catalogue "1" o-- "0..*" Item : contains
+
+Member "1" -- "0..*" Loan : borrows
+Loan "0..*" -- "1" Item : involves
+
+Member "1" -- "0..*" Hold : places
+Hold "0..*" -- "1" Item : reserves
+
+
 
 @enduml
