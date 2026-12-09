@@ -20,72 +20,80 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
-class Item{
+abstract class Item{
   - title : String
   - catalogueNumber : String
-  - loanPeriod: int
-  - type: String
-  - referenceOnly : boolean
+  - loanPeriod : int
   - onLoan : boolean
   + getTitle() : String
   + getCatalogueNumber() : String
-  + getType() : String
   + getLoanPeriod() : int
-  + isBorrowable() : boolean
   + isOnLoan() : boolean
-
 }
-
 
 class Catalogue{
-  - allItems : list<Item>
-  + addItem(item: Item) : void
-  + removeItem(item: Item) : void
+  - allItems : List<Item>
+  + addItem(item : Item) : void
+  + removeItem(item : Item) : void
 }
+
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+class Book
+class DVD
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+class ReferenceOnlyItem
+interface Borrowable
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
-class Person{
+abstract class Person{
   - name : String
+  + getName() : String
 }
 
-class Member extends Person{
+class Member{
   - memberNumber : int
   + getMemberNumber() : int
-  + logIn(memberNUmber: int) : boolean
+  + logIn(memberNumber : int) : boolean
   + borrowItem(item : Item) : Loan
   + placeHold(item : Item) : Hold
 }
 
-class Librarian extends Person{
+class Librarian{
   + waiveLateFee(loan : Loan) : void
   + addToCatalogue(catalogue : Catalogue, item : Item) : void
 }
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
-class Hold{
-}
+class Hold
 
 class Loan{
   - lateFee : double
+  + getLateFee() : double
 }
 
 ' TODO: add the arrows between all of your types.
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceOnlyItem
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+Person <|-- Member
+Person <|-- Librarian
+
 Catalogue "1" o-- "0..*" Item : contains
 
 Member "1" -- "0..*" Loan : borrows
-Loan "0..*" -- "1" Item : involves
+Loan "0..*" -- "1" Item : for
 
 Member "1" -- "0..*" Hold : places
-Hold "0..*" -- "1" Item : reserves
-
-
+Hold "0..*" -- "1" Item : on
 
 @enduml

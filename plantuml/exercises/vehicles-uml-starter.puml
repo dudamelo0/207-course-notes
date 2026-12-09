@@ -26,4 +26,25 @@ interface Chargeable {
 '       (with their fields and methods), then add the arrows between all four
 '       types.
 
+abstract class Vehicle {
+  - make : String
+  - model : String
+  + getMake() : String
+  + getModel() : String
+}
+
+class Car {
+  - fuelLevel : double
+  + drive() : void
+}
+
+class ElectricCar {
+  - batteryLevel : double
+  + charge() : void
+}
+
+Vehicle <|-- Car
+Car <|-- ElectricCar
+Chargeable <|.. ElectricCar
+
 @enduml
