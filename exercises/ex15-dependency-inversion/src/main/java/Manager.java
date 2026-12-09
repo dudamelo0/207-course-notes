@@ -8,8 +8,8 @@
  * you hand it a {@code SuperWorker}. Adding another kind of worker would mean
  * rewriting this class.
  *
- * <p>Apply the DIP so that {@code Manager} depends on the {@link IWorker}
- * abstraction instead:
+ * <p>Apply the Dependency Inversion Principle (DIP) so that {@code Manager} depends
+ * on the {@link IWorker} abstraction instead:
  *
  * <ol>
  *   <li>change the field's type from {@code Worker} to {@code IWorker}, and</li>
@@ -28,9 +28,9 @@
  */
 public class Manager {
 
-  // TODO: the type of this field is the problem — it names a concrete class
+  // the type of this field is the problem (Worker) — it names a concrete class
   //       rather than the abstraction. Change it to IWorker.
-  private Worker worker;
+  private IWorker worker;
 
   /**
    * Sets the worker that this manager manages.
@@ -38,9 +38,10 @@ public class Manager {
    * @param worker the worker to manage
    */
   public void setWorker(IWorker worker) {
-    // TODO: store the worker that was passed in, instead of ignoring it and
+    // store the worker that was passed in, instead of ignoring it and
     //       hard-coding a new Worker.
-    this.worker = new Worker();
+    this.worker = worker;
+    // This works because the argument is a reference to an **already created** object that implements IWorker
   }
 
   /**
