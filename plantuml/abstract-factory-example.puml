@@ -1,0 +1,51 @@
+@startuml
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+hide empty members
+
+' ===== Product hierarchy =====
+interface Shape {
+}
+
+class Rectangle
+class Circle
+class Square
+
+Shape <|.. Rectangle
+Shape <|.. Circle
+Shape <|.. Square
+
+' ===== Factory hierarchy =====
+abstract class ShapeFactory {
+    + getShape() : Shape
+}
+
+class RectangleFactory {
+    + getShape() : Shape
+}
+
+class CircleFactory {
+    + getShape() : Shape
+}
+
+class SquareFactory {
+    + getShape() : Shape
+}
+
+ShapeFactory <|-- RectangleFactory
+ShapeFactory <|-- CircleFactory
+ShapeFactory <|-- SquareFactory
+
+' ===== Dependencies showing what each factory creates =====
+RectangleFactory ..> Rectangle : creates
+CircleFactory ..> Circle : creates
+SquareFactory ..> Square : creates
+
+' ===== Client =====
+class Main {
+    + main(args : String[]) : void
+}
+
+Main ..> ShapeFactory : uses
+Main ..> Shape : uses
+@enduml
